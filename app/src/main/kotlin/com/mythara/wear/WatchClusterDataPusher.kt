@@ -37,7 +37,7 @@ import javax.inject.Singleton
  */
 @Singleton
 class WatchClusterDataPusher @Inject constructor(
-    @ApplicationContext private val ctx: Context,
+    @param:ApplicationContext private val ctx: Context,
     private val tasks: TaskRepository,
     private val contacts: ContactProfileRepository,
     private val audit: AuditRepository,
