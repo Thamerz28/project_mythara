@@ -24,7 +24,7 @@ import javax.inject.Singleton
  */
 @Singleton
 class WatchPhoneStatusRelay @Inject constructor(
-    @ApplicationContext private val ctx: Context,
+    @param:ApplicationContext private val ctx: Context,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
