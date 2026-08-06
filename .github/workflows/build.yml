@@ -3,6 +3,10 @@ name: Build Android APK
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+  packages: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,12 +19,15 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-          cache: gradle
 
       - name: Make gradlew executable
         run: chmod +x gradlew
 
       - name: Build Debug APK
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GPR_USER: ${{ github.actor }}
+          GPR_KEY: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew :app:assembleDebug
 
       - name: Upload APK Artifact
@@ -28,4 +35,5 @@ jobs:
         with:
           name: Mythara-Debug-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+
 
