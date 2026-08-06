@@ -57,8 +57,22 @@ class StreamingChat(private val client: MiniMaxClient) {
         // verify the wire payload without printing the user's keys or content.
         Log.d(TAG, "POST chat/completions model=${request.model} tools=${request.tools?.size ?: 0} msgs=${request.messages.size} stream=${request.stream}")
         val body = bodyJson.toRequestBody("application/json".toMediaType())
+
+        // DYNAMIC ENDPOINT OVERRIDE:
+        // Use custom URL if specified in region, otherwise construct standard OpenAI/OpenRouter path.
+        val targetUrl = run {
+            val base = region.baseUrl.trim()
+            if (base.endsWith("/chat/completions")) {
+                base
+            } else if (base.endsWith("/")) {
+                base + "chat/completions"
+            } else {
+                base + "/chat/completions"
+            }
+        }
+
         val httpReq = Request.Builder()
-            .url(region.baseUrl + "chat/completions")
+            .url(targetUrl)
             .post(body)
             .header("Accept", "text/event-stream")
             .build()
